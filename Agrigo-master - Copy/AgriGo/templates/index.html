@@ -31,6 +31,8 @@
 				<span class="navbar-toggler-icon"></span>
 			</button>
 			<div class="collapse navbar-collapse" id="navbarNav">
+
+				<!-- Center nav links -->
 				<ul class="navbar-nav m-auto">
 					<li class="nav-item">
 						<a class="nav-link active" aria-current="page" href="/">Home</a>
@@ -42,15 +44,35 @@
 						</a>
 						<ul class="dropdown-menu" aria-labelledby="navbarDropdown">
 							<li><a class="dropdown-item" href="/crop-disease">Crop Diseases</a></li>
-							<li><a class="dropdown-item" href="/fertilizer-recommendation">Fertilizer recommendation</a>
-							</li>
+							<li><a class="dropdown-item" href="/fertilizer-recommendation">Fertilizer recommendation</a></li>
 							<li><a class="dropdown-item" href="/crop-recommendation">Crop recommendation</a></li>
 						</ul>
 					</li>
 				</ul>
+
+				<!-- Right side: Auth buttons -->
+				<ul class="navbar-nav align-items-center gap-2">
+					{% if current_user.is_authenticated %}
+						<li class="nav-item d-flex align-items-center gap-2">
+							<span class="text-white">
+								👤 <strong>{{ current_user.username }}</strong>
+							</span>
+							<a href="{{ url_for('logout') }}" class="btn btn-outline-danger btn-sm">
+								🚪 Logout
+							</a>
+						</li>
+				
+						<li class="nav-item d-flex align-items-center gap-2">
+							<a href="{{ url_for('login') }}" class="btn btn-outline-light btn-sm">Login</a>
+							<a href="{{ url_for('signup') }}" class="btn btn-success btn-sm">Sign Up</a>
+						</li>
+				
+				</ul>
+
 			</div>
 		</div>
 	</nav>
+
 	{% block content %}
 	<section id="banner">
 		<div class="banner-text">
@@ -78,7 +100,6 @@
 					<div class="feature-text">
 						<p>AI models make it possible to identify and treat crop diseases quickly and efficiently. </p>
 					</div>
-
 				</div>
 				<h1>Increase Yield</h1>
 				<div class="features-desc">
@@ -88,7 +109,6 @@
 					<div class="feature-text">
 						<p>With our precise recommendations the farmer can easily maximize the yield of his fields. </p>
 					</div>
-
 				</div>
 				<h1>Reduce cost</h1>
 				<div class="features-desc">
@@ -99,9 +119,7 @@
 						<p>There is no need for agricultural experts or advanced crop management tools thus reducing the
 							production cost. </p>
 					</div>
-
 				</div>
-
 			</div>
 			<div class="features-img">
 				<img src="./static/images/features-bg.png">
@@ -129,7 +147,6 @@
 			<div class="single-service">
 				<div class="service-content">
 					<img src="./static/images/service-3.jpg">
-
 				</div>
 				<a href="/fertilizer-recommendation" style="color: #000">
 					<h1>Fertilizer Recommendation</h1>
@@ -140,7 +157,6 @@
 			<div class="single-service">
 				<div class="service-content">
 					<img src="./static/images/service-2.jpg">
-
 				</div>
 				<a href="/crop-disease" style="color: #000">
 					<h1>Crop Disease Prediction</h1>
@@ -174,7 +190,6 @@
 	<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"
 		integrity="sha384-W8fXfP3gkOKtndU4JGtKDvXbO53Wy8SZCQHczT5FMiiqmQfUpWbYdTil/SxwZgAN"
 		crossorigin="anonymous"></script>
-
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/js/bootstrap.min.js"
 		integrity="sha384-skAcpIdS7UcVUC05LJ9Dxay8AXcDYfBJqt1CJ85S/CFujBsIzCIv+l9liuYLaMQ/"
 		crossorigin="anonymous"></script>
