@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign Up – AgrIGo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-deep: #1a3a2a;
+      --green-mid:  #2d6a4f;
+      --green-light:#52b788;
+      --gold:       #d4a843;
+      --cream:      #f5f0e8;
+      --text-dark:  #1a2e1e;
+      --text-muted: #6b8c72;
+      --error:      #c0392b;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      overflow: hidden;
+    }
+
+    /* ── Right art panel ── */
+    .panel-art {
+      flex: 1;
+      background: var(--green-deep);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      order: 2;
+    }
+
+    .panel-art::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 70% at 70% 40%, rgba(82,183,136,.25) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 50% at 20% 80%, rgba(212,168,67,.15) 0%, transparent 60%);
+    }
+
+    .circle {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(82,183,136,.18);
+    }
+    .c1 { width:380px; height:380px; bottom:-80px; right:-80px; }
+    .c2 { width:240px; height:240px; top:40px;    left:-60px;  border-color: rgba(212,168,67,.18);}
+    .c3 { width:120px; height:120px; top:180px;   right:80px;  border-color: rgba(255,255,255,.08);}
+
+    .leaf-bg {
+      position: absolute;
+      opacity: .06;
+      width: 300px;
+      top: -30px;
+      left: -30px;
+      transform: rotate(40deg);
+    }
+
+    .art-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .logo-icon {
+      width: 64px; height: 64px;
+      background: var(--green-light);
+      border-radius: 18px;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.5rem;
+      box-shadow: 0 8px 32px rgba(82,183,136,.4);
+    }
+    .logo-icon svg { width:32px; height:32px; fill: white; }
+
+    .art-title {
+      font-family: 'Playfair Display', serif;
+      color: white;
+      font-size: 2.2rem;
+      line-height: 1.2;
+      margin-bottom: .75rem;
+    }
+    .art-title span { color: var(--gold); }
+
+    .art-sub {
+      color: rgba(255,255,255,.55);
+      font-size: .9rem;
+      font-weight: 300;
+      max-width: 240px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    .steps {
+      margin-top: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      text-align: left;
+    }
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: .9rem;
+    }
+    .step-num {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: rgba(82,183,136,.25);
+      border: 1px solid var(--green-light);
+      color: var(--green-light);
+      font-size: .78rem;
+      font-weight: 500;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .step-text { color: rgba(255,255,255,.65); font-size: .86rem; line-height: 1.5; }
+    .step-text strong { color: rgba(255,255,255,.9); display: block; margin-bottom: .1rem; }
+
+    /* ── Left form panel ── */
+    .panel-form {
+      width: 520px;
+      background: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem 3.5rem;
+      position: relative;
+      overflow-y: auto;
+    }
+
+    .form-wrap { width: 100%; }
+
+    .form-header { margin-bottom: 2rem; }
+
+    .form-label-top {
+      font-size: .75rem;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--green-light);
+      margin-bottom: .5rem;
+      display: block;
+    }
+
+    .form-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      color: var(--text-dark);
+    }
+
+    .form-sub {
+      margin-top: .4rem;
+      color: var(--text-muted);
+      font-size: .88rem;
+    }
+
+    /* Flash */
+    .flash { padding: .75rem 1rem; border-radius: 8px; font-size: .88rem; margin-bottom: 1.25rem; }
+    .flash-error   { background: #fdecea; color: var(--error); border: 1px solid #f5c6c2; }
+    .flash-success { background: #e8f5e9; color: #2e7d32;      border: 1px solid #c8e6c9; }
+
+    /* Two-column grid for name fields */
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .field { margin-bottom: 1.1rem; }
+
+    .field label {
+      display: block;
+      font-size: .82rem;
+      font-weight: 500;
+      color: var(--text-dark);
+      margin-bottom: .4rem;
+      letter-spacing: .02em;
+    }
+
+    .field input {
+      width: 100%;
+      padding: .78rem 1rem;
+      border: 1.5px solid #d5cfc4;
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .92rem;
+      color: var(--text-dark);
+      background: white;
+      transition: border-color .2s, box-shadow .2s;
+      outline: none;
+    }
+
+    .field input:focus {
+      border-color: var(--green-light);
+      box-shadow: 0 0 0 3px rgba(82,183,136,.12);
+    }
+
+    /* Password strength */
+    .pw-wrap { position: relative; }
+    .pw-toggle {
+      position: absolute;
+      right: .9rem; top: 50%;
+      transform: translateY(-50%);
+      background: none; border: none;
+      cursor: pointer; color: var(--text-muted);
+      padding: 0; display: flex;
+    }
+
+    .strength-bar {
+      margin-top: .4rem;
+      height: 3px;
+      background: #e0dbd2;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .strength-fill {
+      height: 100%;
+      width: 0;
+      border-radius: 2px;
+      transition: width .3s, background .3s;
+    }
+    .strength-label {
+      font-size: .73rem;
+      color: var(--text-muted);
+      margin-top: .25rem;
+    }
+
+    /* Checkbox */
+    .checkbox-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: .65rem;
+      margin-bottom: 1.25rem;
+    }
+    .checkbox-wrap input[type="checkbox"] {
+      width: 16px; height: 16px;
+      margin-top: 2px;
+      accent-color: var(--green-mid);
+      cursor: pointer;
+    }
+    .checkbox-wrap label {
+      font-size: .83rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      cursor: pointer;
+    }
+    .checkbox-wrap label a { color: var(--green-mid); text-decoration: none; }
+    .checkbox-wrap label a:hover { text-decoration: underline; }
+
+    /* Submit */
+    .btn-submit {
+      width: 100%;
+      padding: .88rem;
+      background: var(--green-mid);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .97rem;
+      font-weight: 500;
+      cursor: pointer;
+      letter-spacing: .03em;
+      transition: background .2s, transform .1s, box-shadow .2s;
+      box-shadow: 0 4px 16px rgba(45,106,79,.25);
+    }
+    .btn-submit:hover  { background: var(--green-deep); box-shadow: 0 6px 20px rgba(45,106,79,.35); }
+    .btn-submit:active { transform: scale(.98); }
+
+    .switch-link {
+      text-align: center;
+      font-size: .87rem;
+      color: var(--text-muted);
+      margin-top: 1.25rem;
+    }
+    .switch-link a {
+      color: var(--green-mid);
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .switch-link a:hover { text-decoration: underline; }
+
+    body::after {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: .03;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    @keyframes slideUp {
+      from { opacity:0; transform:translateY(20px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+    .form-wrap { animation: slideUp .5s ease both; }
+
+    @media (max-width: 900px) {
+      body { flex-direction: column; overflow: auto; }
+      .panel-art { min-height: 220px; flex: none; order: 1; }
+      .panel-form { width: 100%; padding: 2rem 1.5rem; order: 2; }
+      .field-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Left form panel -->
+<div class="panel-form">
+  <div class="form-wrap">
+    <div class="form-header">
+      <span class="form-label-top">Get started</span>
+      <h2 class="form-title">Create your account</h2>
+      <p class="form-sub">Join AgrIGo — free forever, no credit card required</p>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="/signup" novalidate>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="first_name">First name</label>
+          <input type="text" id="first_name" name="first_name" placeholder="Jane"
+                 value="{{ request.form.get('first_name', '') }}" required />
+        </div>
+        <div class="field">
+          <label for="last_name">Last name</label>
+          <input type="text" id="last_name" name="last_name" placeholder="Doe"
+                 value="{{ request.form.get('last_name', '') }}" required />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="email">Email address</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com"
+               value="{{ request.form.get('email', '') }}" required />
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="pw-wrap">
+          <input type="password" id="password" name="password"
+                 placeholder="At least 8 characters" required
+                 oninput="checkStrength(this.value)" />
+          <button type="button" class="pw-toggle" onclick="togglePw('password', this)" aria-label="Toggle password">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+        <div class="strength-bar"><div class="strength-fill" id="strength-fill"></div></div>
+        <div class="strength-label" id="strength-label">Enter a password</div>
+      </div>
+
+      <div class="field">
+        <label for="confirm_password">Confirm password</label>
+        <div class="pw-wrap">
+          <input type="password" id="confirm_password" name="confirm_password"
+                 placeholder="Repeat your password" required />
+          <button type="button" class="pw-toggle" onclick="togglePw('confirm_password', this)" aria-label="Toggle confirm password">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="checkbox-wrap">
+        <input type="checkbox" id="terms" name="terms" required />
+        <label for="terms">
+          I agree to the <a href="/terms">Terms of Service</a> and <a href="/privacy">Privacy Policy</a>
+        </label>
+      </div>
+
+      <button type="submit" class="btn-submit">Create my account</button>
+    </form>
+
+    <p class="switch-link">Already have an account? <a href="/login">Sign in</a></p>
+  </div>
+</div>
+
+<!-- Right art panel -->
+<div class="panel-art">
+  <div class="circle c1"></div>
+  <div class="circle c2"></div>
+  <div class="circle c3"></div>
+
+  <svg class="leaf-bg" viewBox="0 0 200 200" fill="white" xmlns="http://www.w3.org/2000/svg">
+    <path d="M100 10 C140 10 180 50 180 100 C180 150 140 190 100 190 C60 190 10 150 10 100 C10 50 60 10 100 10Z"/>
+    <path d="M100 10 C100 10 100 100 100 190" stroke="white" stroke-width="2" fill="none"/>
+    <path d="M100 50 C120 70 130 90 100 100" stroke="white" stroke-width="1.5" fill="none"/>
+    <path d="M100 70 C80 85 75 95 100 110" stroke="white" stroke-width="1.5" fill="none"/>
+  </svg>
+
+  <div class="art-content">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20C19 20 22 3 22 3c-1 2-8 2-14 6 1-3 6-4.5 9-5z"/></svg>
+    </div>
+    <h1 class="art-title">Grow smarter<br/>with <span>AgrIGo</span></h1>
+    <p class="art-sub">Precision farming intelligence at your fingertips.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text"><strong>Create your account</strong>Free signup, no limits</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text"><strong>Tell us about your farm</strong>Set crop preferences & soil type</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-text"><strong>Get AI-powered insights</strong>Disease detection, recommendations & more</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function togglePw(id, btn) {
+    const inp = document.getElementById(id);
+    const show = inp.type === 'password';
+    inp.type = show ? 'text' : 'password';
+    btn.innerHTML = show
+      ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`
+      : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`;
+  }
+
+  function checkStrength(pw) {
+    const fill  = document.getElementById('strength-fill');
+    const label = document.getElementById('strength-label');
+    let score = 0;
+    if (pw.length >= 8)              score++;
+    if (/[A-Z]/.test(pw))            score++;
+    if (/[0-9]/.test(pw))            score++;
+    if (/[^A-Za-z0-9]/.test(pw))     score++;
+
+    const levels = [
+      { w:'0%',   color:'transparent', text:'Enter a password' },
+      { w:'25%',  color:'#e74c3c',     text:'Weak' },
+      { w:'50%',  color:'#e67e22',     text:'Fair' },
+      { w:'75%',  color:'#f1c40f',     text:'Good' },
+      { w:'100%', color:'#27ae60',     text:'Strong ✓' },
+    ];
+
+    const lvl = pw.length === 0 ? levels[0] : levels[score];
+    fill.style.width      = lvl.w;
+    fill.style.background = lvl.color;
+    label.textContent     = lvl.text;
+    label.style.color     = lvl.color === 'transparent' ? 'var(--text-muted)' : lvl.color;
+  }
+</script>
+</body>
+</html>

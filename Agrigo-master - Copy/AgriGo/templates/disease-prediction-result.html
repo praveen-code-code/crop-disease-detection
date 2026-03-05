@@ -14,7 +14,25 @@
       <img src="{{ url_for('send_file', filename=image_file_name)}}" style ="max-width: 500px; max-height: 450px; margin-top: 30px; margin-bottom: 10px">
       <p style="font-style: italic">{{ image_file_name }}</p>
 
-      <h3 style="margin-top: 40px"><b>Prediction: <span style="color: green">{{ result }}</span></b></h3>
+      <!-- Updated Prediction Display -->
+      <h3 style="margin-top: 40px">
+        <b>Prediction: 
+          <span style="color: green">{{ result.disease }}</span>
+        </b>
+      </h3>
+
+      <!-- Added Treatment Section -->
+      <div style="margin-top: 30px;">
+        <h4><b>Treatment:</b></h4>
+        <p>{{ result.treatment }}</p>
+      </div>
+
+      <!-- Added Precautions Section -->
+      <div style="margin-top: 20px;">
+        <h4><b>Precautions:</b></h4>
+        <p>{{ result.precautions }}</p>
+      </div>
+
       <br>
       <br>
       <div class="prediction text-center">
